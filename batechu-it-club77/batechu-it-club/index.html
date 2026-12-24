@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · BATechU IT Club</title>
+  <meta name="title-ar" content="الرئيسية · نادي IT">
+  <meta name="description" content="BATechU IT Club — workshops, projects and competitions for IT students at Borg El Arab Technological University.">
+  <meta name="theme-color" content="#060a18">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233b6cff'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EIT%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* apply saved theme/language before first paint (no flash) */
+    try {
+      var t = localStorage.getItem('ba-theme'); if (t) document.documentElement.dataset.theme = t;
+      if (localStorage.getItem('ba-lang') === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+    } catch (e) {}
+  </script>
+  <script defer src="assets/js/firebase-config.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+  <script defer src="assets/js/data.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+  <script defer src="assets/js/store.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+  <script defer src="assets/js/main.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+  <script defer src="assets/js/components.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+  <script defer src="assets/js/pages/home.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+</head>
+<body data-page="home" data-script="home">
+  <a class="skip" href="#main" data-ar="تخطّى إلى المحتوى">Skip to content</a>
+  <div class="progress" id="progress"></div>
+  <header class="nav" id="nav">
+    <div class="container nav-in">
+      <a class="brand" href="index.html" aria-label="BATechU IT Club">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#3b6cff"/><stop offset="1" stop-color="#ffb627"/></linearGradient></defs><path d="M11 11 6.5 16 11 21M21 11l4.5 5L21 21M17.5 9l-3 14" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text"><b>IT Club</b><small data-ar="جامعة برج العرب التكنولوجية">BATechU</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main"><a href="index.html" class="active" aria-current="page" data-ar="الرئيسية">Home</a><a href="about.html" data-ar="عن النادي">About</a><a href="events.html" data-ar="الفعاليات">Events</a><a href="members.html" data-ar="الأعضاء">Members</a><a href="projects.html" data-ar="المشاريع">Projects</a><a href="news.html" data-ar="الأخبار">News</a><a href="gallery.html" data-ar="المعرض">Gallery</a><a href="contact.html" data-ar="تواصل">Contact</a>
+        <a class="btn btn-primary btn-sm nav-cta-m" href="registration.html" data-ar="سجّل الآن">Register</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="btnPalette" type="button" aria-label="Search" data-ar-label="بحث" title="Ctrl + K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        <button class="icon-btn txt" id="btnLang" type="button" aria-label="Language" data-ar-label="اللغة"><span>عربي</span></button>
+        <button class="icon-btn" id="btnTheme" type="button" aria-label="Toggle theme" data-ar-label="تبديل المظهر"></button>
+        <a class="icon-btn user-btn" id="btnUser" href="login.html" aria-label="Account" data-ar-label="الحساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+        <a class="btn btn-primary btn-sm nav-cta" href="registration.html" data-ar="سجّل الآن">Register</a>
+        <button class="icon-btn burger" id="btnBurger" type="button" aria-label="Menu" data-ar-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+  <section class="hero">
+    <div class="hero-bg"><img src="assets/img/campus-tower.jpg" alt=""></div>
+    <canvas class="net" aria-hidden="true"></canvas>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow reveal" data-ar="نادي طلابي · قسم تكنولوجيا المعلومات">Student club · Information Technology</span>
+        <h1 class="reveal" style="--d:.05s"><span data-ar="هنا يبني الطلبة مستقبل">Where students build the future of</span> <span class="typed-wrap"><span id="typed"></span><span class="caret"></span></span></h1>
+        <p class="lead reveal" style="--d:.1s" data-ar="نادي IT في جامعة برج العرب التكنولوجية: ورش عملية، مشاريع حقيقية، مسابقات ومجتمع يساعدك تبدأ من الصفر وتوصل بعيد.">The IT Club at Borg El Arab Technological University: hands-on workshops, real projects, competitions and a community that helps you start from zero and go far.</p>
+        <div class="hero-cta reveal" style="--d:.15s">
+          <a class="btn btn-primary" href="registration.html" data-ar="سجّل في فعالية">Register for an event</a>
+          <a class="btn btn-ghost" href="events.html" data-ar="استكشف الفعاليات">Explore events</a>
+        </div>
+        <div class="card next-event spot reveal" id="nextEvent" style="--d:.2s"></div>
+      </div>
+      <div class="hero-visual reveal" style="--d:.15s">
+        <div class="hero-photo" data-parallax="0.05"><img src="assets/img/it-engineer.jpg" alt="An IT engineer in the server room" data-ar-alt="مهندس IT في غرفة السيرفرات"></div>
+        <span class="float f1"><i></i><span data-ar="تطوير الويب">Web Development</span></span>
+        <span class="float f2"><i></i><span data-ar="الشبكات">Networking</span></span>
+        <span class="float f3"><i></i><span data-ar="الأمن السيبراني">Cyber Security</span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="techTrack"></div></div>
+
+  <section class="section">
+    <div class="container grid g4">
+      <div class="card pad center stat spot tilt reveal"><b data-count="120" data-suffix="+">0</b><span data-ar="عضو نشط">Active members</span></div>
+      <div class="card pad center stat spot tilt reveal" style="--d:.08s"><b data-count="24">0</b><span data-ar="فعالية منفذة">Events held</span></div>
+      <div class="card pad center stat spot tilt reveal" style="--d:.16s"><b data-count="6">0</b><span data-ar="مشروع طلابي">Student projects</span></div>
+      <div class="card pad center stat spot tilt reveal" style="--d:.24s"><b data-count="15">0</b><span data-ar="ورشة عمل">Workshops</span></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container split">
+      <div class="mosaic">
+        <img class="m1 reveal" src="assets/img/lecture-halls.jpg" alt="" data-parallax="0.04" loading="lazy">
+        <img class="m2 reveal" style="--d:.1s" src="assets/img/campus-garden.jpg" alt="" data-parallax="-0.03" loading="lazy">
+        <img class="m3 reveal" style="--d:.2s" src="assets/img/campus-bloom.jpg" alt="" data-parallax="0.03" loading="lazy">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow" data-ar="من نحن">About us</span>
+        <h2 data-ar="نادٍ لكل من يحب أن يجعل الأشياء تعمل">A club for people who like to make things work</h2>
+        <p class="lead" data-ar="بدأنا بخمسة طلاب وبروجيكتور واحد. النهاردة نجمع مئات الطلبة من كل الأقسام حول فكرة بسيطة: التعلّم بالممارسة.">We started with five students and one projector. Today we bring together students from every department around one simple idea: learn by doing.</p>
+        <ul class="checks">
+          <li data-ar="ورش عملية من الصفر بدون خبرة سابقة">Hands-on workshops from zero, no experience needed</li>
+          <li data-ar="مشاريع حقيقية بفريق ومرشدين">Real projects with a team and mentors</li>
+          <li data-ar="مسابقات وهاكاثونات وليالي CTF">Competitions, hackathons and CTF nights</li>
+        </ul>
+        <a class="btn btn-ghost" href="about.html" data-ar="اعرف أكثر عنا">More about us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head reveal"><span class="eyebrow" data-ar="ماذا نفعل">What we do</span><h2 data-ar="أربع طرق لتطوّر مهاراتك">Four ways to grow your skills</h2></div>
+      <div class="bento">
+        <div class="card span2 spot tilt reveal"><div class="b-ico">📚</div><h3 data-ar="تعلّم">Learn</h3><p data-ar="ورش في الويب والشبكات والأمن والذكاء الاصطناعي يقدّمها طلبة أكبر ومتخصصون.">Workshops in web, networking, security and AI, taught by senior students and specialists.</p></div>
+        <div class="card spot tilt reveal" style="--d:.08s"><div class="b-ico">🛠</div><h3 data-ar="ابنِ">Build</h3><p data-ar="حوّل فكرتك لنموذج شغّال.">Turn your idea into a working prototype.</p></div>
+        <div class="card spot tilt reveal" style="--d:.16s"><div class="b-ico">🏆</div><h3 data-ar="نافس">Compete</h3><p data-ar="هاكاثون 24 ساعة وCTF.">24-hour hackathon and CTF nights.</p></div>
+        <div class="card spot tilt reveal" style="--d:.1s"><div class="b-ico">🤝</div><h3 data-ar="تواصل">Connect</h3><p data-ar="تدريب وفرص وأصدقاء.">Internships, opportunities and friends.</p></div>
+        <div class="card span2 spot tilt reveal" style="--d:.16s"><div class="big-num grad">100%</div><h3 data-ar="مجاني لكل الطلبة">Free for every student</h3><p data-ar="كل الورش والندوات بدون رسوم، وكل ما تحتاجه هو الفضول.">Every workshop and talk is free — all you need is curiosity.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:34px">
+        <div class="sec-head reveal" style="margin:0"><span class="eyebrow" data-ar="قريبًا">Coming up</span><h2 style="margin:0" data-ar="الفعاليات القادمة">Upcoming events</h2></div>
+        <a class="btn btn-ghost" href="events.html" data-ar="كل الفعاليات">All events</a>
+      </div>
+      <div class="grid g3" id="homeEvents"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card feature-banner spot reveal">
+        <div class="fb-text">
+          <span class="eyebrow" data-ar="في الصحافة">In the press</span>
+          <h2 data-ar="SignBridge: لغة الإشارة يفهمها الجميع">SignBridge: sign language everyone can understand</h2>
+          <p class="lead" data-ar="مشروع تخرج من طلاب قسم IT يزيل الفجوة الاتصالية مع الصم والبكم في الوقت الفعلي، ونشرته جريدة المصري الآن.">A graduation project by IT students that closes the communication gap with deaf and mute people in real time — covered by Al-Masry Al-Aan.</p>
+          <a class="btn btn-primary" href="article.html?id=signbridge-press" data-ar="اقرأ القصة">Read the story</a>
+        </div>
+        <div class="fb-img"><img src="assets/img/signbridge-device.jpg" alt="The SignBridge device" data-ar-alt="جهاز SignBridge" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:34px">
+        <div class="sec-head reveal" style="margin:0"><span class="eyebrow" data-ar="آخر الأخبار">Latest</span><h2 style="margin:0" data-ar="أخبار النادي">Club news</h2></div>
+        <a class="btn btn-ghost" href="news.html" data-ar="كل الأخبار">All news</a>
+      </div>
+      <div class="grid g3" id="homeNews"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head center reveal"><span class="eyebrow" data-ar="الفريق">The team</span><h2 data-ar="مجلس النادي">Meet the board</h2></div>
+      <div class="grid g4" id="homeTeam"></div>
+      <p class="center" style="margin-top:34px"><a class="btn btn-ghost" href="members.html" data-ar="كل الأعضاء">All members</a></p>
+    </div>
+  </section>
+
+    <section class="section"><div class="container">
+      <div class="cta-band reveal">
+        <h2 data-ar="جاهز تبني شيئًا؟">Ready to build something?</h2>
+        <p data-ar="انضم لورشة قادمة — التسجيل يأخذ دقيقتين ومجاني.">Join an upcoming workshop — it takes two minutes to register and it is free.</p>
+        <div class="hero-cta" style="justify-content:center"><a class="btn btn-primary" href="registration.html" data-ar="سجّل الآن">Register now</a>
+        <a class="btn btn-ghost" href="contact.html" data-ar="تواصل معنا">Talk to us</a></div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#lg2)"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#3b6cff"/><stop offset="1" stop-color="#ffb627"/></linearGradient></defs><path d="M11 11 6.5 16 11 21M21 11l4.5 5L21 21M17.5 9l-3 14" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-text"><b>IT Club</b><small data-ar="جامعة برج العرب التكنولوجية">BATechU</small></span></a>
+        <p data-ar="نادي طلابي تابع لقسم تكنولوجيا المعلومات بكلية التكنولوجيا الصناعية والطاقة. نتعلّم ونبني وننافس معًا.">A student club of the Information Technology Department, Faculty of Industrial Technology and Energy. We learn, build and compete — together.</p>
+      </div>
+      <div><h4 data-ar="استكشف">Explore</h4>
+        <a href="about.html" data-ar="عن النادي">About</a><a href="events.html" data-ar="الفعاليات">Events</a><a href="members.html" data-ar="الأعضاء">Members</a><a href="projects.html" data-ar="المشاريع">Projects</a></div>
+      <div><h4 data-ar="المزيد">More</h4>
+        <a href="news.html" data-ar="الأخبار">News</a><a href="gallery.html" data-ar="المعرض">Gallery</a><a href="registration.html" data-ar="التسجيل في فعالية">Event registration</a><a href="login.html" data-ar="تسجيل الدخول">Sign in</a></div>
+      <div><h4 data-ar="تواصل معنا">Contact</h4>
+        <a href="mailto:club@batechu.edu.eg">club@batechu.edu.eg</a>
+        <span data-ar="برج العرب، الإسكندرية، مصر">Borg El Arab, Alexandria, Egypt</span>
+        <span data-ar="الأحد – الخميس · 10 ص – 4 م">Sun – Thu · 10 am – 4 pm</span></div>
+    </div>
+    <div class="container footer-bottom">
+      <span data-ar="© 2026 نادي IT - مشروع مقرر تطوير الويب 1 · قسم تكنولوجيا المعلومات · المستوى الثاني">© 2026 BATechU IT Club · Web Development I course project · IT Department, Level 2</span>
+      <button class="to-top" id="toTop" type="button" aria-label="Back to top" data-ar-label="العودة للأعلى">↑</button>
+    </div>
+  </footer>
+  <noscript><div class="noscript">JavaScript is turned off - the site needs it for search, forms and language switching. · فعّل الجافاسكريبت لتعمل كل المزايا.</div></noscript>
+  <script>
+    /* health check: if a script did not load, say exactly what is wrong */
+    window.addEventListener('load', function () {
+      var need = document.body.getAttribute('data-script');
+      if (window.BA && window.BA_DATA && (!need || window.BA.pageReady)) return;
+      var miss = (window.__missing || []).join('<br>');
+      var d = document.createElement('div'); d.setAttribute('role', 'alert');
+      d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7f1d1d;color:#fff;padding:14px 18px;font:15px/1.7 system-ui,Segoe UI,Tahoma,sans-serif;text-align:center';
+      d.innerHTML = '<b>ملفات الموقع مش متحمّلة.</b> اتأكد إنك فكّيت الـ ZIP بالكامل وإن فولدر <code>assets</code> جنب <code>index.html</code> (جواه <code>css</code> و<code>js</code> و<code>img</code>) وافتح الفولدر كله.<br><b>Site files are missing.</b> Extract the whole ZIP and keep the <code>assets</code> folder next to <code>index.html</code>.' + (miss ? '<br><small>' + miss + '</small>' : '');
+      document.body.appendChild(d);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · BATechU IT Club</title>
+  <meta name="title-ar" content="المشاريع · نادي IT">
+  <meta name="description" content="Student projects built by BATechU IT Club teams.">
+  <meta name="theme-color" content="#060a18">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233b6cff'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EIT%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* apply saved theme/language before first paint (no flash) */
+    try {
+      var t = localStorage.getItem('ba-theme'); if (t) document.documentElement.dataset.theme = t;
+      if (localStorage.getItem('ba-lang') === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+    } catch (e) {}
+  </script>
+  <script defer src="assets/js/firebase-config.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+  <script defer src="assets/js/data.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+  <script defer src="assets/js/store.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+  <script defer src="assets/js/main.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+  <script defer src="assets/js/components.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+  <script defer src="assets/js/pages/projects.js" onerror="(window.__missing=window.__missing||[]).push(this.getAttribute('src'))"></script>
+</head>
+<body data-page="projects" data-script="projects">
+  <a class="skip" href="#main" data-ar="تخطّى إلى المحتوى">Skip to content</a>
+  <div class="progress" id="progress"></div>
+  <header class="nav" id="nav">
+    <div class="container nav-in">
+      <a class="brand" href="index.html" aria-label="BATechU IT Club">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#3b6cff"/><stop offset="1" stop-color="#ffb627"/></linearGradient></defs><path d="M11 11 6.5 16 11 21M21 11l4.5 5L21 21M17.5 9l-3 14" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text"><b>IT Club</b><small data-ar="جامعة برج العرب التكنولوجية">BATechU</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main"><a href="index.html" data-ar="الرئيسية">Home</a><a href="about.html" data-ar="عن النادي">About</a><a href="events.html" data-ar="الفعاليات">Events</a><a href="members.html" data-ar="الأعضاء">Members</a><a href="projects.html" class="active" aria-current="page" data-ar="المشاريع">Projects</a><a href="news.html" data-ar="الأخبار">News</a><a href="gallery.html" data-ar="المعرض">Gallery</a><a href="contact.html" data-ar="تواصل">Contact</a>
+        <a class="btn btn-primary btn-sm nav-cta-m" href="registration.html" data-ar="سجّل الآن">Register</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="btnPalette" type="button" aria-label="Search" data-ar-label="بحث" title="Ctrl + K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        <button class="icon-btn txt" id="btnLang" type="button" aria-label="Language" data-ar-label="اللغة"><span>عربي</span></button>
+        <button class="icon-btn" id="btnTheme" type="button" aria-label="Toggle theme" data-ar-label="تبديل المظهر"></button>
+        <a class="icon-btn user-btn" id="btnUser" href="login.html" aria-label="Account" data-ar-label="الحساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></a>
+        <a class="btn btn-primary btn-sm nav-cta" href="registration.html" data-ar="سجّل الآن">Register</a>
+        <button class="icon-btn burger" id="btnBurger" type="button" aria-label="Menu" data-ar-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+  <section class="page-hero">
+    <canvas class="net" aria-hidden="true"></canvas>
+    <div class="container">
+      <span class="eyebrow reveal" data-ar="المشاريع">Projects</span>
+      <h1 class="reveal" data-ar="أشياء بناها أعضاؤنا">Things our members have built</h1>
+      <p class="lead reveal" data-ar="من نظام مساعد حاز اهتمام الصحافة إلى شبكات الجامعة ومعامل الأمن.">From an award-winning assistive system to campus networks and security labs.</p>
+    </div>
+  </section>
+  <section class="section" id="signFeature"></section>
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="chips" id="projCats" style="margin:0 0 28px"></div>
+      <div class="grid g3" id="projGrid"></div>
+    </div>
+  </section>
+  <dialog id="projDlg" aria-label="Project details" data-ar-label="تفاصيل المشروع">
+    <button class="icon-btn dlg-close" id="projClose" type="button" aria-label="Close" data-ar-label="إغلاق">✕</button>
+    <div id="projDlgBody"></div>
+  </dialog>
+  </main>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#lg2)"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#3b6cff"/><stop offset="1" stop-color="#ffb627"/></linearGradient></defs><path d="M11 11 6.5 16 11 21M21 11l4.5 5L21 21M17.5 9l-3 14" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-text"><b>IT Club</b><small data-ar="جامعة برج العرب التكنولوجية">BATechU</small></span></a>
+        <p data-ar="نادي طلابي تابع لقسم تكنولوجيا المعلومات بكلية التكنولوجيا الصناعية والطاقة. نتعلّم ونبني وننافس معًا.">A student club of the Information Technology Department, Faculty of Industrial Technology and Energy. We learn, build and compete — together.</p>
+      </div>
+      <div><h4 data-ar="استكشف">Explore</h4>
+        <a href="about.html" data-ar="عن النادي">About</a><a href="events.html" data-ar="الفعاليات">Events</a><a href="members.html" data-ar="الأعضاء">Members</a><a href="projects.html" data-ar="المشاريع">Projects</a></div>
+      <div><h4 data-ar="المزيد">More</h4>
+        <a href="news.html" data-ar="الأخبار">News</a><a href="gallery.html" data-ar="المعرض">Gallery</a><a href="registration.html" data-ar="التسجيل في فعالية">Event registration</a><a href="login.html" data-ar="تسجيل الدخول">Sign in</a></div>
+      <div><h4 data-ar="تواصل معنا">Contact</h4>
+        <a href="mailto:club@batechu.edu.eg">club@batechu.edu.eg</a>
+        <span data-ar="برج العرب، الإسكندرية، مصر">Borg El Arab, Alexandria, Egypt</span>
+        <span data-ar="الأحد – الخميس · 10 ص – 4 م">Sun – Thu · 10 am – 4 pm</span></div>
+    </div>
+    <div class="container footer-bottom">
+      <span data-ar="© 2026 نادي IT - مشروع مقرر تطوير الويب 1 · قسم تكنولوجيا المعلومات · المستوى الثاني">© 2026 BATechU IT Club · Web Development I course project · IT Department, Level 2</span>
+      <button class="to-top" id="toTop" type="button" aria-label="Back to top" data-ar-label="العودة للأعلى">↑</button>
+    </div>
+  </footer>
+  <noscript><div class="noscript">JavaScript is turned off - the site needs it for search, forms and language switching. · فعّل الجافاسكريبت لتعمل كل المزايا.</div></noscript>
+  <script>
+    /* health check: if a script did not load, say exactly what is wrong */
+    window.addEventListener('load', function () {
+      var need = document.body.getAttribute('data-script');
+      if (window.BA && window.BA_DATA && (!need || window.BA.pageReady)) return;
+      var miss = (window.__missing || []).join('<br>');
+      var d = document.createElement('div'); d.setAttribute('role', 'alert');
+      d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7f1d1d;color:#fff;padding:14px 18px;font:15px/1.7 system-ui,Segoe UI,Tahoma,sans-serif;text-align:center';
+      d.innerHTML = '<b>ملفات الموقع مش متحمّلة.</b> اتأكد إنك فكّيت الـ ZIP بالكامل وإن فولدر <code>assets</code> جنب <code>index.html</code> (جواه <code>css</code> و<code>js</code> و<code>img</code>) وافتح الفولدر كله.<br><b>Site files are missing.</b> Extract the whole ZIP and keep the <code>assets</code> folder next to <code>index.html</code>.' + (miss ? '<br><small>' + miss + '</small>' : '');
+      document.body.appendChild(d);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* ---------- 1. TOKENS ---------- */
+:root {
+  --blue: #3b6cff; --blue-2: #79a0ff; --gold: #ffb627; --terra: #e2583e; --green: #2dd4a3; --red: #ff6b6b;
+  --radius: 22px; --radius-sm: 14px; --maxw: 1200px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --font-en: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+}
+[data-theme='dark'] {
+  --bg: #060a18; --bg-2: #0b1126; --surface: rgba(255, 255, 255, .045); --surface-2: rgba(255, 255, 255, .08);
+  --border: rgba(255, 255, 255, .1); --text: #eaf0ff; --muted: #9aa6cf; --input: rgba(255, 255, 255, .06);
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7); --glow: rgba(121, 160, 255, .2); --nav-bg: rgba(6, 10, 24, .72);
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: #f7f4ec; --bg-2: #efe9dc; --surface: rgba(255, 255, 255, .72); --surface-2: #fff;
+  --border: rgba(13, 19, 49, .1); --text: #0d1331; --muted: #566083; --input: #fff;
+  --shadow: 0 24px 50px -24px rgba(30, 40, 90, .28); --glow: rgba(59, 108, 255, .16); --nav-bg: rgba(247, 244, 236, .78);
+  --blue-2: #3b6cff; color-scheme: light;
+}
+

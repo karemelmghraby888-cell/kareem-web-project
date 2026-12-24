@@ -1,0 +1,5 @@
+/* ---------- 11. PRINT ---------- */
+@media print {
+  .nav, .footer, .progress, .page-hero, .success-head .btn, #regSuccess .card-actions, .toasts, .cursor-glow, .to-top, #myRegsWrap, body::before, body::after { display: none !important; }
+  body { background: #fff; color: #000; } .section { padding: 20px 0; } .ticket { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
